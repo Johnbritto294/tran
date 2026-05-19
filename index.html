@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Next-Gen Smart Logistics</title>
+    <meta name="description"
+        content="Experience the future of global shipping with Stackly. Real-time telemetry tracking, AI-powered routing, and high-tech carbon-neutral fleets.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="services.html">Services</a>
+                <a href="advantages.html">Advantages</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="btn-primary"
+                    style="padding:10px 24px;font-size:14px;color:white;text-decoration:none">Login</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu"
+        style="display:none;position:fixed;top:80px;left:0;right:0;background:rgba(11,31,58,0.95);backdrop-filter:blur(20px);z-index:49;padding:24px;border-bottom:1px solid rgba(255,255,255,0.1)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <a href="index.html"
+                style="color:var(--neon);text-decoration:none;padding:12px;font-size:18px;font-weight:600">Home</a>
+            <a href="services.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Services</a>
+            <a href="advantages.html"
+                style="color:white;text-decoration:none;padding:12px;font-size:18px">Advantages</a>
+            <a href="pricing.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Pricing</a>
+            <a href="contact.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Contact</a>
+            <a href="login.html" class="btn-primary"
+                style="justify-content:center;color:white;text-decoration:none">Login</a>
+            <button onclick="toggleMobileMenu()"
+                style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:white;font-size:16px;margin-top:8px;justify-content:center;display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px;width:100%;transition:background 0.3s;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Landing Showcase -->
+    <div id="page-home" class="page active">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-blob blob-1"></div>
+            <div class="hero-blob blob-2"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <div class="badge">
+                            <div class="pulse-dot"></div>Next-Gen Logistics Platform
+                        </div>
+                        <h1>Smart Logistics.<br><span class="text-gradient">Fast Delivery.</span></h1>
+                        <p>Experience the future of global shipping with AI-powered routing, premium fleet management, and smart logistics operations.</p>
+                        <div class="hero-buttons">
+                            <a href="contact.html" class="btn-primary">Get Quote</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                                <div class="stat-value" data-count="2000000">0</div>
+                                <div class="stat-label">Deliveries</div>
+                            </div>
+                            <div class="stat-item">
+                                <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <div class="stat-value" data-count="15000">0</div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                    </path>
+                                </svg>
+                                <div class="stat-value" data-count="120">0</div>
+                                <div class="stat-label">Countries</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card">
+                            <img src="hero_img.webp" alt="Logistics Flow Preview">
+                            <div class="hero-card-overlay">
+                                <div>
+                                    <p style="font-size:12px;color:rgba(255,255,255,0.5)">Current Status</p>
+                                    <p style="color:var(--neon);font-weight:700">In Transit</p>
+                                </div>
+                                <div
+                                    style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center">
+                                    <div
+                                        style="width:12px;height:12px;background:var(--neon);border-radius:50%;animation:pulse 2s infinite">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Logistics Journey Section -->
+        <section id="journey-flow" class="section"
+            style="background: linear-gradient(rgba(11, 31, 58, 0.93), rgba(11, 31, 58, 0.93)), url('login_bg.webp') no-repeat center center / cover; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03)">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How It <span class="text-gradient">Works</span></h2>
+                    <p>Experience the absolute precision of Stackly's high-tech, AI-optimized shipping lifecycle.</p>
+                </div>
+                <div class="services-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-top: 50px;">
+                    <div class="service-card"
+                        style="text-align: center; padding: 40px 24px; position: relative; overflow: visible;">
+                        <div
+                            style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--electric); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; border: 4px solid var(--navy-900);">
+                            1</div>
+                        <div class="service-icon"
+                            style="color:var(--neon); position: static; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px;">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 style="font-size:20px; font-weight:700; margin-bottom:12px; color:white;">1. Intelligent
+                            Booking</h3>
+                        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height: 1.6;">AI engines scan cargo
+                            volume, package density, and shipping dimensions to instantly confirm smart billing rates.
+                        </p>
+                    </div>
+                    <div class="service-card"
+                        style="text-align: center; padding: 40px 24px; position: relative; overflow: visible;">
+                        <div
+                            style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--electric); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; border: 4px solid var(--navy-900);">
+                            2</div>
+                        <div class="service-icon"
+                            style="color:var(--electric); position: static; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(151,7,71,0.08); border: 1px solid rgba(151,7,71,0.15)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px;">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 style="font-size:20px; font-weight:700; margin-bottom:12px; color:white;">2. AI Telemetry
+                            Routing</h3>
+                        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height: 1.6;">Our neural mapping
+                            engine analyzes real-time border delays, local traffic states, and weather systems in
+                            0.04ms.</p>
+                    </div>
+                    <div class="service-card"
+                        style="text-align: center; padding: 40px 24px; position: relative; overflow: visible;">
+                        <div
+                            style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--electric); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; border: 4px solid var(--navy-900);">
+                            3</div>
+                        <div class="service-icon"
+                            style="color:var(--neon); position: static; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px;">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                        <h3 style="font-size:20px; font-weight:700; margin-bottom:12px; color:white;">3. Autonomous
+                            Transit</h3>
+                        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height: 1.6;">Electric freight
+                            vehicles, bio-fueled shipping vessels, and drone fleets seamlessly coordinate transfer
+                            points.</p>
+                    </div>
+                    <div class="service-card"
+                        style="text-align: center; padding: 40px 24px; position: relative; overflow: visible;">
+                        <div
+                            style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--electric); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; border: 4px solid var(--navy-900);">
+                            4</div>
+                        <div class="service-icon"
+                            style="color:var(--electric); position: static; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(151,7,71,0.08); border: 1px solid rgba(151,7,71,0.15)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px;">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3 style="font-size:20px; font-weight:700; margin-bottom:12px; color:white;">4. Biometric
+                            Handover</h3>
+                        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height: 1.6;">Secure multi-sig
+                            handshakes and automated smart lockers verify and release deliveries instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Testimonials Panel -->
+        <section class="section" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What Our <span class="text-gradient">Clients Say</span></h2>
+                    <p>High-efficiency operations trusted by enterprise cargo networks globally.</p>
+                </div>
+                <div class="testimonial-container">
+                    <div class="testimonial-card active">
+                        <div class="stars">
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"Stackly's real-time API integrations and smart warehousing
+                            completely upgraded our supply chain. Transit delays dropped by 42% within two months of
+                            migrating."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-author-info">
+                                <h4>Marcus Chen</h4>
+                                <p>VP of Operations, NeoGlobal Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"Excellent coverage and robust autonomous flight routes. Our express
+                            deliveries between domestic hubs are now fully handled within minutes instead of days."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-author-info">
+                                <h4>Sarah Jenkins</h4>
+                                <p>Supply Chain Lead, AeroSpace Tech</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-nav">
+                        <button onclick="prevTestimonial()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                        </button>
+                        <button onclick="nextTestimonial()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Green Telemetry Showcase Section -->
+        <section id="green-telemetry" class="section"
+            style="background: rgba(255, 255, 255, 0.005); border-bottom: 1px solid rgba(255,255,255,0.03)">
+            <div class="container">
+                <div class="hero-grid" style="align-items: center; gap: 48px;">
+                    <div class="hero-visual" style="order: 2;">
+                        <div class="hero-card"
+                            style="border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 0 50px rgba(255, 255, 255, 0.08);">
+                            <img src="green_logistics.webp" alt="Green Logistics Hub" style="border-radius:16px;">
+                            <div class="hero-card-overlay"
+                                style="border-top: 1px solid rgba(255, 255, 255, 0.2); background: rgba(11, 31, 58, 0.85);">
+                                <div>
+                                    <p style="font-size:12px;color:rgba(255,255,255,0.5)">Carbon Offset</p>
+                                    <p style="color:var(--neon);font-weight:700">100% Net Zero</p>
+                                </div>
+                                <div
+                                    style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon)"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                        <path d="M2 17l10 5 10-5"></path>
+                                        <path d="M2 12l10 5 10-5"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="order: 1;">
+                        <div class="badge"
+                            style="color:var(--neon); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2)">
+                            <div class="pulse-dot" style="background:var(--neon)"></div>Eco-Logistics Pledge
+                        </div>
+                        <h2 style="font-size:36px; font-weight:800; margin-bottom:20px; line-height:1.2;">Green
+                            Telemetry.<br><span class="text-gradient"
+                                style="background:linear-gradient(135deg, #FFFFFF, #970747)">Zero Emissions.</span></h2>
+                        <p style="font-size:16px; color:rgba(255,255,255,0.6); margin-bottom:32px; line-height: 1.6;">
+                            Our absolute focus is achieving net-zero carbon operations by 2030. Every heavy cargo truck,
+                            city delivery van, and ocean freighter in our ecosystem is managed with environmental
+                            efficiency in mind.</p>
+
+                        <div style="display:flex; flex-direction:column; gap:20px;">
+                            <div>
+                                <div
+                                    style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; font-weight:600;">
+                                    <span>Electric Autonomous Fleet</span>
+                                    <span style="color:var(--neon)">84.2%</span>
+                                </div>
+                                <div
+                                    style="height:6px; background:rgba(255,255,255,0.05); border-radius:3px; overflow:hidden;">
+                                    <div
+                                        style="height:100%; width:84.2%; background:linear-gradient(90deg, var(--electric), var(--neon)); border-radius:3px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; font-weight:600;">
+                                    <span>Eco-routing Analytics Offset</span>
+                                    <span style="color:var(--neon)">96.5%</span>
+                                </div>
+                                <div
+                                    style="height:6px; background:rgba(255,255,255,0.05); border-radius:3px; overflow:hidden;">
+                                    <div
+                                        style="height:100%; width:96.5%; background:linear-gradient(90deg, var(--electric), var(--neon)); border-radius:3px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; font-weight:600;">
+                                    <span>Solar Energy Grid Synergy</span>
+                                    <span style="color:var(--neon)">98.4%</span>
+                                </div>
+                                <div
+                                    style="height:6px; background:rgba(255,255,255,0.05); border-radius:3px; overflow:hidden;">
+                                    <div
+                                        style="height:100%; width:98.4%; background:linear-gradient(90deg, var(--electric), var(--neon)); border-radius:3px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Logistics FAQ -->
+        <section class="section">
+            <div class="container" style="max-width: 800px;">
+                <div class="section-header">
+                    <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
+                    <p>Got questions? We've got answers.</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div class="service-card" onclick="toggleFaq(this)"
+                        style="padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer; transition: all 0.3s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:18px; font-weight:600; margin:0; color:white;">How does AI route
+                                planning work?</h4>
+                            <div class="faq-arrow" style="transition: transform 0.3s; color:var(--neon)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer"
+                            style="max-height:0; opacity:0; overflow:hidden; transition: all 0.3s; font-size:15px; color:rgba(255,255,255,0.6);">
+                            Our autonomous route optimization algorithm scans real-time satellite maps, border customs
+                            wait times, local traffic queues, and changing weather systems to redirect fleets to the
+                            fastest available roads instantly.
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="toggleFaq(this)"
+                        style="padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer; transition: all 0.3s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:18px; font-weight:600; margin:0; color:white;">What is your
+                                Carbon-Neutral policy?</h4>
+                            <div class="faq-arrow" style="transition: transform 0.3s; color:var(--neon)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer"
+                            style="max-height:0; opacity:0; overflow:hidden; transition: all 0.3s; font-size:15px; color:rgba(255,255,255,0.6);">
+                            We pledge to achieve absolute zero net carbon emission across all transportation systems by
+                            2030, deploying electric vans, custom bio-fueled sea ships, and cargo drones worldwide.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Area -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="stacklylogo.webp" alt="Stackly Logo"
+                            style="height:88px;width:auto;object-fit:contain">
+                    </a>
+                    <p>Next-generation logistics platform combining cutting-edge tracking technology with intelligent
+                        routing systems.</p>
+                    <div class="footer-social">
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Road Transport</a></li>
+                        <li><a href="services.html">Air Freight</a></li>
+                        <li><a href="services.html">Sea Shipping</a></li>
+                        <li><a href="services.html">Warehousing</a></li>
+                        <li><a href="services.html">Last Mile Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="advantages.html">Why Stackly</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li style="color:rgba(255,255,255,0.5)">support@stackly.com</li>
+                        <li style="color:rgba(255,255,255,0.5)">+1 (800) 555-0199</li>
+                        <li style="color:rgba(255,255,255,0.5)">100 Logistics Way, SF</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stackly Inc. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        // Home Stats Counter Animation
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-value');
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                let current = 0;
+                const increment = Math.ceil(target / 100);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        clearInterval(timer);
+                        stat.textContent = target.toLocaleString() + (target === 120 ? '+' : target === 15000 ? '+' : '');
+                    } else {
+                        stat.textContent = current.toLocaleString();
+                    }
+                }, 20);
+            });
+        }
+
+        // FAQ Toggle
+        function toggleFaq(item) {
+            const answer = item.querySelector('.faq-answer');
+            const arrow = item.querySelector('.faq-arrow');
+            const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+            document.querySelectorAll('.faq-answer').forEach(el => {
+                el.style.maxHeight = '0px';
+                el.style.opacity = '0';
+                el.style.marginTop = '0px';
+            });
+            document.querySelectorAll('.faq-arrow').forEach(el => {
+                el.style.transform = 'rotate(0deg)';
+            });
+
+            if (!isOpen) {
+                answer.style.maxHeight = '150px';
+                answer.style.opacity = '1';
+                answer.style.marginTop = '16px';
+                arrow.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Testimonial Navigation
+        let testimonialIndex = 0;
+        function showTestimonial(index) {
+            const cards = document.querySelectorAll('.testimonial-card');
+            cards.forEach(card => card.classList.remove('active'));
+            cards[index].classList.add('active');
+        }
+
+        function nextTestimonial() {
+            const cards = document.querySelectorAll('.testimonial-card');
+            testimonialIndex = (testimonialIndex + 1) % cards.length;
+            showTestimonial(testimonialIndex);
+        }
+
+        function prevTestimonial() {
+            const cards = document.querySelectorAll('.testimonial-card');
+            testimonialIndex = (testimonialIndex - 1 + cards.length) % cards.length;
+            showTestimonial(testimonialIndex);
+        }
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader(() => {
+                animateStats();
+            });
+            initThreeJS();
+        });
+    </script>
+</body>
+
+</html>

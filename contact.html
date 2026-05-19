@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Stackly Logistics</title>
+    <meta name="description" content="Reach out to Stackly logistics coordinators to request a custom shipping quote, ask about tracking issues, or set up enterprise operations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="advantages.html">Advantages</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="login.html" class="btn-primary" style="padding:10px 24px;font-size:14px;color:white;text-decoration:none">Login</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" style="display:none;position:fixed;top:80px;left:0;right:0;background:rgba(11,31,58,0.95);backdrop-filter:blur(20px);z-index:49;padding:24px;border-bottom:1px solid rgba(255,255,255,0.1)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <a href="index.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Home</a>
+            <a href="services.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Services</a>
+            <a href="advantages.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Advantages</a>
+            <a href="pricing.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Pricing</a>
+            <a href="contact.html" style="color:var(--neon);text-decoration:none;padding:12px;font-size:18px;font-weight:600">Contact</a>
+            <a href="login.html" class="btn-primary" style="justify-content:center;color:white;text-decoration:none">Login</a>
+            <button onclick="toggleMobileMenu()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:white;font-size:16px;margin-top:8px;justify-content:center;display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px;width:100%;transition:background 0.3s;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content (Contact Section) -->
+    <section class="section" style="padding-top:160px; min-height:85vh;">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Get in <span class="text-gradient">Touch</span></h2>
+                    <p>Have questions about shipping rates, route optimizations, or custom storage integration? Send a request to our support representatives today.</p>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="contact-item-info">
+                            <p>Email Us</p>
+                            <p>support@stackly.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div class="contact-item-info">
+                            <p>Call Us</p>
+                            <p>+1 (800) 555-0199</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="contact-item-info">
+                            <p>Global Headquarters</p>
+                            <p>100 Logistics Way, San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+                        <div class="contact-form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" placeholder="John Doe" pattern="[A-Za-z\s]+" title="Name must contain only alphabets and spaces" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="john@company.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="Inquiry about freight rates" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea placeholder="Tell us about your logistics needs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            Send Message 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Quick Quote Calculator -->
+        <div style="margin-top: 100px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 80px;">
+            <div class="section-header" style="margin-bottom: 50px;">
+                <h2>Quick Quote <span class="text-gradient">Estimator</span></h2>
+                <p>Get an instant cost estimate for your cargo dispatch based on multi-modal freight models.</p>
+            </div>
+            <div class="contact-grid" style="align-items: stretch; gap: 40px;">
+                <!-- Calculator Inputs -->
+                <div class="contact-form" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.05); padding: 40px; border-radius: 20px;">
+                    <h3 style="font-size:20px; font-weight:700; color:white; margin-bottom:24px;">Configure Transit Details</h3>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="form-group">
+                            <label style="font-weight:600; color:rgba(255,255,255,0.8); margin-bottom: 8px; display:block">Transport Mode</label>
+                            <select id="quote-mode" onchange="calculateQuote()" style="width:100%; padding:14px; background:rgba(11,31,58,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:12px; color:white; font-size:15px; outline:none; transition:border 0.3s;" onfocus="this.style.borderColor='var(--electric)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                                <option value="road">Road Heavy Transport ($0.15 / km)</option>
+                                <option value="air">Aero-Freight Express ($0.85 / km)</option>
+                                <option value="sea">Trans-Oceanic Sea Cargo ($0.08 / km)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:600; color:rgba(255,255,255,0.8); margin-bottom: 8px; display:flex; justify-content:space-between;">
+                                <span>Transit Distance (KM)</span>
+                                <span id="dist-val" style="color:var(--electric); font-weight:700;">500 km</span>
+                            </label>
+                            <input type="range" id="quote-distance" min="100" max="15000" value="500" step="50" oninput="updateDistance(this.value)" style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; outline:none; accent-color:var(--electric);">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:600; color:rgba(255,255,255,0.8); margin-bottom: 8px; display:flex; justify-content:space-between;">
+                                <span>Cargo Weight (KG)</span>
+                                <span id="weight-val" style="color:var(--neon); font-weight:700;">250 kg</span>
+                            </label>
+                            <input type="range" id="quote-weight" min="10" max="50000" value="250" step="10" oninput="updateWeight(this.value)" style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; outline:none; accent-color:var(--neon);">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:600; color:rgba(255,255,255,0.8); margin-bottom:12px; display:block;">Priority Standard</label>
+                            <div style="display:flex; gap:16px;">
+                                <label style="flex:1; display:flex; align-items:center; gap:8px; padding:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:12px; cursor:pointer;">
+                                    <input type="radio" name="priority" value="1" checked onchange="calculateQuote()" style="accent-color:var(--electric)"> Standard
+                                </label>
+                                <label style="flex:1; display:flex; align-items:center; gap:8px; padding:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:12px; cursor:pointer;">
+                                    <input type="radio" name="priority" value="1.5" onchange="calculateQuote()" style="accent-color:var(--electric)"> Express (+50%)
+                                </label>
+                                <label style="flex:1; display:flex; align-items:center; gap:8px; padding:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:12px; cursor:pointer;">
+                                    <input type="radio" name="priority" value="2" onchange="calculateQuote()" style="accent-color:var(--electric)"> Next-Day (2.0x)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator Output Card -->
+                <div class="contact-info" style="background: rgba(11, 31, 58, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(151,7,71,0.15); box-shadow: 0 0 50px rgba(151,7,71,0.05); padding: 40px; border-radius: 20px; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <h3 style="font-size:20px; font-weight:700; color:white; margin-bottom:24px;">Estimated Cost Breakdown</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:15px; color:rgba(255,255,255,0.6);">
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
+                                <span>Distance Base Fare</span>
+                                <span id="fare-dist" style="color:white; font-weight:600;">$75.00</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
+                                <span>Weight Surcharge ($0.50/kg)</span>
+                                <span id="fare-weight" style="color:white; font-weight:600;">$125.00</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
+                                <span>Priority Ratio Surcharge</span>
+                                <span id="fare-priority" style="color:white; font-weight:600;">$0.00</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
+                                <span>Fuel &amp; Security Surcharges</span>
+                                <span style="color:white; font-weight:600;">$20.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top:24px;">
+                        <p style="font-size:14px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Total Estimated Base Rate</p>
+                        <h2 style="font-size:48px; font-weight:800; color:white; line-height:1; display:flex; align-items:baseline;">
+                            <span class="text-gradient" id="fare-total" style="background:linear-gradient(135deg, var(--electric), var(--neon))">$220.00</span>
+                            <span style="font-size:16px; font-weight:500; color:rgba(255,255,255,0.4); margin-left:8px;">USD</span>
+                        </h2>
+                        <p style="font-size:12px; color:rgba(255, 255, 255, 0.6); margin-top:12px; display:flex; align-items:center; gap:6px;">
+                            <span style="width:6px; height:6px; background:var(--neon); border-radius:50%; display:inline-block;"></span> 
+                            Quote includes full real-time API GPS telemetry tracking.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Office Locations Directory -->
+        <div style="margin-top: 100px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 80px; padding-bottom: 40px;">
+            <div class="section-header" style="margin-bottom: 50px;">
+                <h2>Global <span class="text-gradient">Offices</span></h2>
+                <p>Stackly logistics coordinators are available 24/7 across our regional harbor nodes.</p>
+            </div>
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
+                <!-- SF -->
+                <div class="service-card" style="padding: 32px 24px;">
+                    <h4 style="font-size:18px; font-weight:700; color:white; margin-bottom:8px;">North America HQ</h4>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">100 Logistics Way, San Francisco, CA</p>
+                    <div style="border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; font-size:13px;">
+                        <p style="color:var(--neon); font-weight:600; margin-bottom:4px;">Hours: 24/7 Operations</p>
+                        <p style="color:rgba(255,255,255,0.7)">Tel: +1 (800) 555-0199</p>
+                    </div>
+                </div>
+                <!-- Singapore -->
+                <div class="service-card" style="padding: 32px 24px;">
+                    <h4 style="font-size:18px; font-weight:700; color:white; margin-bottom:8px;">Asia-Pacific Node</h4>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">8 Marina Boulevard, Singapore</p>
+                    <div style="border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; font-size:13px;">
+                        <p style="color:var(--neon); font-weight:600; margin-bottom:4px;">Hours: 24/7 Operations</p>
+                        <p style="color:rgba(255,255,255,0.7)">Tel: +65 6789 0122</p>
+                    </div>
+                </div>
+                <!-- Rotterdam -->
+                <div class="service-card" style="padding: 32px 24px;">
+                    <h4 style="font-size:18px; font-weight:700; color:white; margin-bottom:8px;">European Hub</h4>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">Boompjes 40, Rotterdam, Netherlands</p>
+                    <div style="border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; font-size:13px;">
+                        <p style="color:var(--neon); font-weight:600; margin-bottom:4px;">Hours: 08:00 - 20:00 CET</p>
+                        <p style="color:rgba(255,255,255,0.7)">Tel: +31 10 555 9811</p>
+                    </div>
+                </div>
+                <!-- Tokyo -->
+                <div class="service-card" style="padding: 32px 24px;">
+                    <h4 style="font-size:18px; font-weight:700; color:white; margin-bottom:8px;">Eastern Node</h4>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">1-2 Otemachi, Chiyoda-ku, Tokyo, Japan</p>
+                    <div style="border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; font-size:13px;">
+                        <p style="color:var(--neon); font-weight:600; margin-bottom:4px;">Hours: 09:00 - 18:00 JST</p>
+                        <p style="color:rgba(255,255,255,0.7)">Tel: +81 3 5555 0123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+                    </a>
+                    <p>Next-generation logistics platform combining cutting-edge tracking technology with intelligent routing systems.</p>
+                    <div class="footer-social">
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Road Transport</a></li>
+                        <li><a href="services.html">Air Freight</a></li>
+                        <li><a href="services.html">Sea Shipping</a></li>
+                        <li><a href="services.html">Warehousing</a></li>
+                        <li><a href="services.html">Last Mile Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="advantages.html">Why Stackly</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li style="color:rgba(255,255,255,0.5)">support@stackly.com</li>
+                        <li style="color:rgba(255,255,255,0.5)">+1 (800) 555-0199</li>
+                        <li style="color:rgba(255,255,255,0.5)">100 Logistics Way, SF</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stackly Inc. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        function updateDistance(val) {
+            document.getElementById('dist-val').textContent = val + ' km';
+            calculateQuote();
+        }
+
+        function updateWeight(val) {
+            document.getElementById('weight-val').textContent = val + ' kg';
+            calculateQuote();
+        }
+
+        function calculateQuote() {
+            const mode = document.getElementById('quote-mode').value;
+            const dist = parseFloat(document.getElementById('quote-distance').value);
+            const weight = parseFloat(document.getElementById('quote-weight').value);
+            
+            let distRate = 0.15;
+            if (mode === 'air') distRate = 0.85;
+            else if (mode === 'sea') distRate = 0.08;
+            
+            const baseFare = dist * distRate;
+            const weightFare = weight * 0.50; // $0.50 surcharge per kg
+            
+            const selectedPriority = document.querySelector('input[name="priority"]:checked').value;
+            const priorityVal = parseFloat(selectedPriority);
+            
+            const subtotal = baseFare + weightFare;
+            const prioritySurcharge = subtotal * (priorityVal - 1);
+            
+            const fixedSurcharges = 20.00; // Fuel + Security
+            const total = subtotal + prioritySurcharge + fixedSurcharges;
+            
+            document.getElementById('fare-dist').textContent = '$' + baseFare.toFixed(2);
+            document.getElementById('fare-weight').textContent = '$' + weightFare.toFixed(2);
+            document.getElementById('fare-priority').textContent = '$' + prioritySurcharge.toFixed(2);
+            document.getElementById('fare-total').textContent = '$' + total.toFixed(2);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader();
+            initThreeJS();
+            calculateQuote();
+        });
+    </script>
+</body>
+</html>

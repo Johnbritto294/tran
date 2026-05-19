@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparent Pricing - Stackly Logistics</title>
+    <meta name="description" content="Explore simple, predictable pricing tiers for national ground deliveries, international air freight, and full enterprise logistics solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="advantages.html">Advantages</a>
+                <a href="pricing.html" class="active">Pricing</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="btn-primary" style="padding:10px 24px;font-size:14px;color:white;text-decoration:none">Login</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" style="display:none;position:fixed;top:80px;left:0;right:0;background:rgba(11,31,58,0.95);backdrop-filter:blur(20px);z-index:49;padding:24px;border-bottom:1px solid rgba(255,255,255,0.1)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <a href="index.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Home</a>
+            <a href="services.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Services</a>
+            <a href="advantages.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Advantages</a>
+            <a href="pricing.html" style="color:var(--neon);text-decoration:none;padding:12px;font-size:18px;font-weight:600">Pricing</a>
+            <a href="contact.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Contact</a>
+            <a href="login.html" class="btn-primary" style="justify-content:center;color:white;text-decoration:none">Login</a>
+            <button onclick="toggleMobileMenu()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:white;font-size:16px;margin-top:8px;justify-content:center;display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px;width:100%;transition:background 0.3s;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content (Pricing Section) -->
+    <section class="section" style="padding-top:160px; min-height:85vh;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:60px">
+                <h2>Transparent <span class="text-gradient">Pricing</span></h2>
+                <p>Choose the plan that fits your logistics needs.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Basic</div>
+                    <div class="pricing-price">$29<span>/mo</span></div>
+                    <div class="pricing-desc">For small businesses starting with national deliveries.</div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Up to 50 shipments / mo
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Standard ground transport
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Basic tracking updates
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="btn-pricing" style="display:block; text-align:center; text-decoration:none; line-height:1.2;">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">POPULAR</div>
+                    <div class="pricing-name">Professional</div>
+                    <div class="pricing-price">$99<span>/mo</span></div>
+                    <div class="pricing-desc">Perfect for scaling companies requiring rapid air & land operations.</div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Up to 500 shipments / mo
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Express air + sea freight
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Real-time API telemetry
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Smart warehouse priority
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="btn-pricing featured" style="display:block; text-align:center; text-decoration:none; line-height:1.2;">Choose Pro</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Enterprise</div>
+                    <div class="pricing-price">$299<span>/mo</span></div>
+                    <div class="pricing-desc">Full supply chain support with AI routing and autonomous logistics.</div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Unlimited shipments
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Priority multi-modal shipping
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Dedicated 24/7 account manager
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Custom AI route planning
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="btn-pricing" style="display:block; text-align:center; text-decoration:none; line-height:1.2;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+                    </a>
+                    <p>Next-generation logistics platform combining cutting-edge tracking technology with intelligent routing systems.</p>
+                    <div class="footer-social">
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Road Transport</a></li>
+                        <li><a href="services.html">Air Freight</a></li>
+                        <li><a href="services.html">Sea Shipping</a></li>
+                        <li><a href="services.html">Warehousing</a></li>
+                        <li><a href="services.html">Last Mile Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="advantages.html">Why Stackly</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li style="color:rgba(255,255,255,0.5)">support@stackly.com</li>
+                        <li style="color:rgba(255,255,255,0.5)">+1 (800) 555-0199</li>
+                        <li style="color:rgba(255,255,255,0.5)">100 Logistics Way, SF</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stackly Inc. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader();
+            initThreeJS();
+        });
+    </script>
+</body>
+</html>

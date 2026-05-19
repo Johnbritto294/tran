@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Stackly - Next-Gen Logistics Advantages</title>
+    <meta name="description" content="Discover Stackly's competitive benefits including real-time telematics, carbon-neutral fleets, smart storage, and autonomous routing.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="advantages.html" class="active">Advantages</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="btn-primary" style="padding:10px 24px;font-size:14px;color:white;text-decoration:none">Login</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" style="display:none;position:fixed;top:80px;left:0;right:0;background:rgba(11,31,58,0.95);backdrop-filter:blur(20px);z-index:49;padding:24px;border-bottom:1px solid rgba(255,255,255,0.1)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <a href="index.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Home</a>
+            <a href="services.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Services</a>
+            <a href="advantages.html" style="color:var(--neon);text-decoration:none;padding:12px;font-size:18px;font-weight:600">Advantages</a>
+            <a href="pricing.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Pricing</a>
+            <a href="contact.html" style="color:white;text-decoration:none;padding:12px;font-size:18px">Contact</a>
+            <a href="login.html" class="btn-primary" style="justify-content:center;color:white;text-decoration:none">Login</a>
+            <button onclick="toggleMobileMenu()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:white;font-size:16px;margin-top:8px;justify-content:center;display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px;width:100%;transition:background 0.3s;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content (Advantages Section) -->
+    <section class="section" style="padding-top:160px; min-height:85vh;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:60px">
+                <h2>Why Choose <span class="text-gradient">Stackly</span></h2>
+                <p>Discover our competitive advantages in delivering high-efficiency logistics solutions globally.</p>
+            </div>
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+                <div class="service-card">
+                    <div class="service-icon" style="color:var(--neon); position: static; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3 style="margin-top: 16px;">Real-time Telematics</h3>
+                    <p>Track temperature, speed, fuel usage, and exact spatial coordinates live from our advanced telemetry network.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="color:var(--electric); position: static; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                    <h3 style="margin-top: 16px;">AI Route Optimization</h3>
+                    <p>Our autonomous routing engine processes traffic, weather, and border states to select the absolute fastest passage.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="color:var(--neon); position: static; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-top: 16px;">Smart Warehousing</h3>
+                    <p>Fully climate-controlled storage hubs featuring visual inventory tracking and automated sorting conveyors.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="color:var(--electric); position: static; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3 style="margin-top: 16px;">Zero-Carbon Delivery</h3>
+                    <p>We deploy high-tech electric fleets, cargo drones, and eco-friendly vessels to minimize environmental impacts.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Performance Comparison Section -->
+            <div style="margin-top: 100px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 80px;">
+                <div class="hero-grid" style="align-items:center; gap:48px;">
+                    <div>
+                        <div class="badge" style="color:var(--neon); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2)">
+                            <div class="pulse-dot" style="background:var(--neon)"></div>Stackly vs Legacy
+                        </div>
+                        <h2 style="font-size:36px; font-weight:800; margin-bottom:20px; line-height:1.2; color:white;">Performance <span class="text-gradient">Advantage</span></h2>
+                        <p style="font-size:16px; color:rgba(255,255,255,0.6); margin-bottom:32px; line-height: 1.6;">Our neural telemetry calculations outperform traditional logistics systems. Toggle the operational metrics below to compare industry averages against Stackly Next-Gen Logistics.</p>
+                        
+                        <!-- Toggle Controls -->
+                        <div style="display:flex; gap:16px; margin-bottom:32px;">
+                            <button class="btn-glass active" id="btn-comp-0" onclick="switchComp(0)" style="font-size:14px; padding:10px 20px; background:var(--electric); border-color:var(--electric);">Transit Latency</button>
+                            <button class="btn-glass" id="btn-comp-1" onclick="switchComp(1)" style="font-size:14px; padding:10px 20px;">Eco Carbon Footprint</button>
+                            <button class="btn-glass" id="btn-comp-2" onclick="switchComp(2)" style="font-size:14px; padding:10px 20px;">Routing Adaptability</button>
+                        </div>
+
+                        <!-- Comparison Cards -->
+                        <div style="position:relative; min-height:200px;">
+                            <!-- Comparison 0: Latency -->
+                            <div class="comp-card" id="comp-0" style="display:block;">
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(239, 68, 68, 0.2); background:rgba(239, 68, 68, 0.02)">
+                                        <p style="color:#EF4444; font-weight:700; font-size:14px; margin-bottom:8px;">Legacy Standards</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">4-8 Hours</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Average dispatch scheduling delay and static route adjustments.</p>
+                                    </div>
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(255, 255, 255, 0.2); background:rgba(255, 255, 255, 0.02)">
+                                        <p style="color:var(--neon); font-weight:700; font-size:14px; margin-bottom:8px;">Stackly Neural</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">0.04ms</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Instant telemetry path calculations and automated routing.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comparison 1: Carbon -->
+                            <div class="comp-card" id="comp-1" style="display:none;">
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(239, 68, 68, 0.2); background:rgba(239, 68, 68, 0.02)">
+                                        <p style="color:#EF4444; font-weight:700; font-size:14px; margin-bottom:8px;">Legacy Standards</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">100% Base</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Unfiltered diesel combustion fleets and manual packaging.</p>
+                                    </div>
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(255, 255, 255, 0.2); background:rgba(255, 255, 255, 0.02)">
+                                        <p style="color:var(--neon); font-weight:700; font-size:14px; margin-bottom:8px;">Stackly Neural</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">-84.2% Net</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Achieved via EV fleets, drone networks, and bio-fuel shipping.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comparison 2: Routing -->
+                            <div class="comp-card" id="comp-2" style="display:none;">
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(239, 68, 68, 0.2); background:rgba(239, 68, 68, 0.02)">
+                                        <p style="color:#EF4444; font-weight:700; font-size:14px; margin-bottom:8px;">Legacy Standards</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">Manual Re-plan</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Operators manually redirecting trucks facing weather or traffic issues.</p>
+                                    </div>
+                                    <div class="service-card" style="padding:24px; border:1px solid rgba(255, 255, 255, 0.2); background:rgba(255, 255, 255, 0.02)">
+                                        <p style="color:var(--neon); font-weight:700; font-size:14px; margin-bottom:8px;">Stackly Neural</p>
+                                        <h4 style="font-size:28px; font-weight:800; color:white; margin-bottom:8px;">Autonomous Self-Heal</h4>
+                                        <p style="font-size:13px; color:rgba(255,255,255,0.5)">Live GPS satellite nodes dynamically heal shipping coordinates.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Graphic Showcase -->
+                    <div class="hero-visual">
+                        <div class="hero-card" style="border: 1px solid rgba(151, 7, 71, 0.15); box-shadow: 0 0 50px rgba(151, 7, 71, 0.08); overflow:hidden;">
+                            <img src="notfound_bg.webp" alt="Performance Grid" style="border-radius:16px; width:100%; transition:transform 0.5s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            <div class="hero-card-overlay" style="border-top: 1px solid rgba(151, 7, 71, 0.2); background: rgba(11, 31, 58, 0.85);">
+                                <div>
+                                    <p style="font-size:12px;color:rgba(255,255,255,0.5)">Route Adaptability</p>
+                                    <p style="color:var(--electric);font-weight:700">99.8% Precision</p>
+                                </div>
+                                <div style="width:40px;height:40px;border-radius:50%;background:rgba(151,7,71,0.2);display:flex;align-items:center;justify-content:center">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--electric)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                        <polyline points="2 17 12 22 22 17"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script for Comparison switching -->
+    <script>
+        function switchComp(index) {
+            // Hide all comparison cards
+            document.querySelectorAll('.comp-card').forEach(el => {
+                el.style.display = 'none';
+            });
+            // Reset active button states
+            document.querySelectorAll('[id^="btn-comp-"]').forEach(el => {
+                el.classList.remove('active');
+                el.style.background = 'rgba(255,255,255,0.05)';
+                el.style.borderColor = 'rgba(255,255,255,0.1)';
+            });
+            // Show selected comparison card
+            document.getElementById('comp-' + index).style.display = 'block';
+            // Set active button
+            const activeBtn = document.getElementById('btn-comp-' + index);
+            activeBtn.classList.add('active');
+            activeBtn.style.background = 'var(--electric)';
+            activeBtn.style.borderColor = 'var(--electric)';
+        }
+    </script>
+
+    <!-- Footer Area -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="stacklylogo.webp" alt="Stackly Logo" style="height:88px;width:auto;object-fit:contain">
+                    </a>
+                    <p>Next-generation logistics platform combining cutting-edge tracking technology with intelligent routing systems.</p>
+                    <div class="footer-social">
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="404.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Road Transport</a></li>
+                        <li><a href="services.html">Air Freight</a></li>
+                        <li><a href="services.html">Sea Shipping</a></li>
+                        <li><a href="services.html">Warehousing</a></li>
+                        <li><a href="services.html">Last Mile Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="advantages.html">Why Stackly</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li style="color:rgba(255,255,255,0.5)">support@stackly.com</li>
+                        <li style="color:rgba(255,255,255,0.5)">+1 (800) 555-0199</li>
+                        <li style="color:rgba(255,255,255,0.5)">100 Logistics Way, SF</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stackly Inc. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader();
+            initThreeJS();
+        });
+    </script>
+</body>
+</html>

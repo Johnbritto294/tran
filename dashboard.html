@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Stackly Logistics Control</title>
+    <meta name="description" content="Manage global operations, real-time vehicle fleets, active cargo routes, and shipment lifecycles securely in your administrative dashboard workspace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        /* Extra styles specific to dashboard view */
+        .toast-msg {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            padding: 16px 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Security Authentication Gatekeeper -->
+    <script>
+        if (localStorage.getItem('stackly_logged_in') !== 'true') {
+            window.location.replace('login.html');
+        }
+    </script>
+
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- Background Three.js wireframe -->
+    <div id="canvas-container"></div>
+
+    <!-- Dashboard Main Layout -->
+    <div class="dashboard-page">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="sidebar-brand" style="display:flex;align-items:center;justify-content:center;padding:8px 16px 24px;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:16px">
+                    <img src="stacklylogo.webp" alt="Stackly Logo" style="height:96px;width:auto;object-fit:contain">
+                </div>
+                <div class="sidebar-item active" id="side-overview" onclick="showDashboardSection('overview')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Overview
+                </div>
+                <div class="sidebar-item" id="side-shipments" onclick="showDashboardSection('overview')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    Shipments
+                </div>
+                <div class="sidebar-item" id="side-fleet" onclick="showDashboardSection('fleet')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    Fleet
+                </div>
+                <div class="sidebar-item" onclick="window.location.href='404.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Analytics
+                </div>
+                <div class="sidebar-item" onclick="window.location.href='404.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    Settings
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <a href="#" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section Overview -->
+            <div id="dashboard-section-overview">
+                <div class="dashboard-header">
+                    <h1>Overview Dashboard</h1>
+                    <p>Welcome back, Admin! Here's the performance of your smart logistics network today.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon-wrap blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="3" width="15" height="13"></rect>
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 id="stat-total">0</h3>
+                        <p>Total Shipments</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon-wrap green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 id="stat-transit">0</h3>
+                        <p>Active In Transit</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon-wrap yellow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 id="stat-delivered">0</h3>
+                        <p>Delivered Shipments</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon-wrap red">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 id="stat-pending">0</h3>
+                        <p>Pending Dispatch</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Active Delivery Fleet</h3>
+                        <div style="display:flex;gap:16px;align-items:center">
+                            <div class="table-search">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="shipmentSearch" placeholder="Search shipments..." onkeyup="filterShipments()">
+                            </div>
+                            <button class="btn-primary" style="padding:10px 24px;font-size:14px;border-radius:12px" onclick="openAddShipmentModal()">+ New Shipment</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Recipient</th>
+                                    <th>Destination</th>
+                                    <th>Status</th>
+                                    <th>ETA Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </table>
+                            <div style="max-height: 400px; overflow-y: auto;">
+                                <table style="margin-top: 0; border-top: none;">
+                                    <tbody id="shipmentsTableBody">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Fleet -->
+                <div id="dashboard-section-fleet" style="display:none">
+                    <div class="dashboard-header">
+                        <h1>Fleet Management</h1>
+                        <p>Track the real-time operational status of the Stackly autonomous and manned fleet vehicles.</p>
+                    </div>
+                    <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+                        <div class="service-card" style="cursor:default">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                                <span style="font-weight:700;color:var(--neon)">TRUCK-889A</span>
+                                <span class="status-badge transit">In Service</span>
+                            </div>
+                            <h3 style="margin-bottom:8px">Volvo VNL 860</h3>
+                            <p style="font-size:13px;margin-bottom:16px;color:rgba(255,255,255,0.4)">Route: SF to Seattle<br>Driver: Alice Miller</p>
+                            <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden">
+                                <div style="height:100%;width:75%;background:var(--neon)"></div>
+                            </div>
+                        </div>
+                        <div class="service-card" style="cursor:default">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                                <span style="font-weight:700;color:var(--neon)">DRONE-10A</span>
+                                <span class="status-badge delivered">Idle / Ready</span>
+                            </div>
+                            <h3 style="margin-bottom:8px">AeroLogix Cargo Drone</h3>
+                            <p style="font-size:13px;margin-bottom:16px;color:rgba(255,255,255,0.4)">Route: Local Delivery Hub 4<br>Operator: Autonomous AI</p>
+                            <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden">
+                                <div style="height:100%;width:100%;background:var(--neon)"></div>
+                            </div>
+                        </div>
+                        <div class="service-card" style="cursor:default">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                                <span style="font-weight:700;color:var(--neon)">VESSEL-302</span>
+                                <span class="status-badge transit">Sea Passage</span>
+                            </div>
+                            <h3 style="margin-bottom:8px">Pacific Atlas Container</h3>
+                            <p style="font-size:13px;margin-bottom:16px;color:rgba(255,255,255,0.4)">Route: Tokyo to LA Port<br>Captain: Ken Tanaka</p>
+                            <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden">
+                                <div style="height:100%;width:42%;background:var(--electric)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Mobile Drawer Toggle Buttons -->
+        <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- New Shipment Modal -->
+        <div id="addShipmentModal" style="display:none;position:fixed;inset:0;background:rgba(11,31,58,0.85);backdrop-filter:blur(15px);z-index:999;align-items:center;justify-content:center">
+            <div class="login-card" style="max-width:550px;background:rgba(17,41,74,0.9);border:1px solid rgba(255,255,255,0.15)">
+                <div class="login-header" style="margin-bottom:24px">
+                    <h2>Add Shipment</h2>
+                    <p>Register a new delivery in the global system</p>
+                </div>
+                <form onsubmit="handleAddShipment(event)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                        <div class="form-group"><label>Tracking ID</label><input type="text" id="newTrackId" style="width:100%;padding:12px;background:var(--navy-800);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:white" required readonly></div>
+                        <div class="form-group"><label>Recipient Name</label><input type="text" id="newRecipient" style="width:100%;padding:12px;background:var(--navy-800);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:white" placeholder="Sarah Connor" required></div>
+                    </div>
+                    <div class="form-group"><label>Destination Address</label><input type="text" id="newDestination" style="width:100%;padding:12px;background:var(--navy-800);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:white" placeholder="742 Evergreen Terrace, Springfield" required></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                        <div class="form-group"><label>Initial Status</label><select id="newStatus" style="width:100%;padding:12px;background:var(--navy-800);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:white;outline:none">
+                                <option value="Pending">Pending</option>
+                                <option value="In Transit">In Transit</option>
+                                <option value="Delivered">Delivered</option>
+                            </select></div>
+                        <div class="form-group"><label>ETA Date</label><input type="date" id="newEta" style="width:100%;padding:12px;background:var(--navy-800);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:white" required></div>
+                    </div>
+                    <div style="display:flex;gap:16px;margin-top:24px"><button type="button" class="btn-glass" style="flex:1;padding:12px;border-radius:12px" onclick="closeAddShipmentModal()">Cancel</button><button type="submit" class="btn-submit" style="flex:1;padding:12px;border-radius:12px;margin-top:0">Create Shipment</button></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Shipment Details & Action Modal -->
+        <div id="shipmentDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(11,31,58,0.85);backdrop-filter:blur(15px);z-index:999;align-items:center;justify-content:center">
+            <div class="login-card" style="max-width:600px;background:rgba(17,41,74,0.9);border:1px solid rgba(255,255,255,0.15)">
+                <div class="login-header" style="margin-bottom:24px">
+                    <h2 id="modalShipmentId">Shipment Details</h2>
+                    <p>Tracking and status breakdown</p>
+                </div>
+                <div style="margin-bottom:24px">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+                        <div>
+                            <p style="font-size:12px;color:rgba(255,255,255,0.5)">Recipient</p>
+                            <p id="modalRecipient" style="font-weight:600;font-size:16px;color:white"></p>
+                        </div>
+                        <div>
+                            <p style="font-size:12px;color:rgba(255,255,255,0.5)">Destination</p>
+                            <p id="modalDestination" style="font-weight:600;font-size:16px;color:white"></p>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+                        <div>
+                            <p style="font-size:12px;color:rgba(255,255,255,0.5)">Current Status</p>
+                            <p id="modalStatus" style="font-weight:700;font-size:16px"></p>
+                        </div>
+                        <div>
+                            <p style="font-size:12px;color:rgba(255,255,255,0.5)">Estimated Delivery (ETA)</p>
+                            <p id="modalEta" style="font-weight:600;font-size:16px;color:white"></p>
+                        </div>
+                    </div>
+                    <div class="progress-track" style="margin-bottom:24px">
+                        <div class="progress-fill" id="modalProgressFill" style="width:0%"></div>
+                    </div>
+                    <div class="progress-steps" style="margin-bottom:24px">
+                        <div class="step">
+                            <div class="step-dot" id="modalStep1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg></div><span class="step-label" id="modalStepLabel1">Dispatched</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot" id="modalStep2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="3" width="15" height="13"></rect>
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                </svg></div><span class="step-label" id="modalStepLabel2">In Transit</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot" id="modalStep3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg></div><span class="step-label" id="modalStepLabel3">Delivered</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:16px"><button type="button" class="btn-primary" style="flex:1;padding:12px;border-radius:12px;justify-content:center" onclick="advanceShipmentStatus()">Update Status</button><button type="button" class="btn-glass" style="flex:1;padding:12px;border-radius:12px" onclick="closeShipmentDetailsModal()">Close</button></div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastNotification" class="toast-msg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span id="toastText">Action completed</span>
+        </div>
+    </div>
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        // Default Database
+        const defaultShipments = [
+            { id: "LOG-8829", recipient: "Sarah Jenkins", destination: "100 Logistics Way, San Francisco, CA", status: "In Transit", eta: "2026-05-20" },
+            { id: "LOG-1024", recipient: "Marcus Chen", destination: "74-A Times Square, New York, NY", status: "Delivered", eta: "2026-05-18" },
+            { id: "LOG-4589", recipient: "Elena Rodriguez", destination: "32 Ocean Drive, Miami, FL", status: "Pending", eta: "2026-05-24" },
+            { id: "LOG-9922", recipient: "John Doe", destination: "512 Congress Ave, Austin, TX", status: "In Transit", eta: "2026-05-22" },
+            { id: "LOG-3150", recipient: "Jane Smith", destination: "1200 Westlake Ave, Seattle, WA", status: "Pending", eta: "2026-05-25" }
+        ];
+
+        let shipments = JSON.parse(localStorage.getItem('stackly_shipments')) || defaultShipments;
+        let selectedShipmentId = null;
+
+        // Initialize Stats & Table
+        function initDashboard() {
+            updateStats();
+            renderShipments();
+        }
+
+        function updateStats() {
+            const total = shipments.length;
+            const transit = shipments.filter(s => s.status === 'In Transit').length;
+            const delivered = shipments.filter(s => s.status === 'Delivered').length;
+            const pending = shipments.filter(s => s.status === 'Pending').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-transit').textContent = transit;
+            document.getElementById('stat-delivered').textContent = delivered;
+            document.getElementById('stat-pending').textContent = pending;
+        }
+
+        function renderShipments(filteredList = shipments) {
+            const tbody = document.getElementById('shipmentsTableBody');
+            tbody.innerHTML = '';
+
+            filteredList.forEach(shipment => {
+                const tr = document.createElement('tr');
+
+                let statusClass = 'pending';
+                if (shipment.status === 'In Transit') statusClass = 'transit';
+                if (shipment.status === 'Delivered') statusClass = 'delivered';
+
+                tr.innerHTML = `
+                    <td style="font-weight:700;color:var(--neon)">${shipment.id}</td>
+                    <td>${shipment.recipient}</td>
+                    <td>${shipment.destination}</td>
+                    <td><span class="status-badge ${statusClass}">${shipment.status}</span></td>
+                    <td>${new Date(shipment.eta).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+                    <td style="display:flex;gap:8px">
+                        <button class="btn-primary" style="padding:6px 12px;font-size:12px;border-radius:6px" onclick="viewShipmentDetails('${shipment.id}')">Details</button>
+                        <button class="btn-glass" style="padding:6px 12px;font-size:12px;border-radius:6px;color:#EF4444;border-color:rgba(239,68,68,0.2)" onclick="deleteShipment('${shipment.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterShipments() {
+            const query = document.getElementById('shipmentSearch').value.toLowerCase();
+            const filtered = shipments.filter(s =>
+                s.id.toLowerCase().includes(query) ||
+                s.recipient.toLowerCase().includes(query) ||
+                s.destination.toLowerCase().includes(query) ||
+                s.status.toLowerCase().includes(query)
+            );
+            renderShipments(filtered);
+        }
+
+        function openAddShipmentModal() {
+            const nextNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('newTrackId').value = `LOG-${nextNum}`;
+            document.getElementById('newRecipient').value = '';
+            document.getElementById('newDestination').value = '';
+            document.getElementById('newStatus').value = 'Pending';
+            document.getElementById('newEta').value = new Date().toISOString().split('T')[0];
+
+            document.getElementById('addShipmentModal').style.display = 'flex';
+        }
+
+        function closeAddShipmentModal() {
+            document.getElementById('addShipmentModal').style.display = 'none';
+        }
+
+        function handleAddShipment(e) {
+            e.preventDefault();
+            const id = document.getElementById('newTrackId').value;
+            const recipient = document.getElementById('newRecipient').value.trim();
+            const destination = document.getElementById('newDestination').value.trim();
+            const status = document.getElementById('newStatus').value;
+            const eta = document.getElementById('newEta').value;
+
+            const newShipment = { id, recipient, destination, status, eta };
+            shipments.unshift(newShipment);
+            localStorage.setItem('stackly_shipments', JSON.stringify(shipments));
+
+            closeAddShipmentModal();
+            renderShipments();
+            updateStats();
+            showToast("New shipment created successfully!");
+        }
+
+        function deleteShipment(id) {
+            if (confirm(`Are you sure you want to delete shipment ${id}?`)) {
+                shipments = shipments.filter(s => s.id !== id);
+                localStorage.setItem('stackly_shipments', JSON.stringify(shipments));
+                renderShipments();
+                updateStats();
+                showToast("Shipment deleted successfully.");
+            }
+        }
+
+        function viewShipmentDetails(id) {
+            const shipment = shipments.find(s => s.id === id);
+            if (!shipment) return;
+
+            selectedShipmentId = shipment.id;
+
+            document.getElementById('modalShipmentId').textContent = shipment.id;
+            document.getElementById('modalRecipient').textContent = shipment.recipient;
+            document.getElementById('modalDestination').textContent = shipment.destination;
+            document.getElementById('modalEta').textContent = new Date(shipment.eta).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+            const statusEl = document.getElementById('modalStatus');
+            statusEl.textContent = shipment.status;
+            statusEl.className = 'status-badge';
+
+            let statusClass = 'pending';
+            if (shipment.status === 'In Transit') statusClass = 'transit';
+            if (shipment.status === 'Delivered') statusClass = 'delivered';
+            statusEl.classList.add(statusClass);
+
+            const fill = document.getElementById('modalProgressFill');
+            const step1 = document.getElementById('modalStep1');
+            const step2 = document.getElementById('modalStep2');
+            const step3 = document.getElementById('modalStep3');
+
+            step1.className = 'step-dot';
+            step2.className = 'step-dot';
+            step3.className = 'step-dot';
+
+            document.getElementById('modalStepLabel1').className = 'step-label';
+            document.getElementById('modalStepLabel2').className = 'step-label';
+            document.getElementById('modalStepLabel3').className = 'step-label';
+
+            step1.classList.add('active');
+            document.getElementById('modalStepLabel1').classList.add('active');
+
+            if (shipment.status === 'Pending') {
+                fill.style.width = '0%';
+            } else if (shipment.status === 'In Transit') {
+                fill.style.width = '50%';
+                step2.classList.add('active');
+                document.getElementById('modalStepLabel2').classList.add('active');
+            } else if (shipment.status === 'Delivered') {
+                fill.style.width = '100%';
+                step2.classList.add('active');
+                step3.classList.add('active');
+                document.getElementById('modalStepLabel2').classList.add('active');
+                document.getElementById('modalStepLabel3').classList.add('active');
+            }
+
+            document.getElementById('shipmentDetailsModal').style.display = 'flex';
+        }
+
+        function closeShipmentDetailsModal() {
+            document.getElementById('shipmentDetailsModal').style.display = 'none';
+            selectedShipmentId = null;
+        }
+
+        function advanceShipmentStatus() {
+            if (!selectedShipmentId) return;
+
+            const shipment = shipments.find(s => s.id === selectedShipmentId);
+            if (!shipment) return;
+
+            if (shipment.status === 'Pending') {
+                shipment.status = 'In Transit';
+            } else if (shipment.status === 'In Transit') {
+                shipment.status = 'Delivered';
+            } else if (shipment.status === 'Delivered') {
+                shipment.status = 'Pending';
+            }
+
+            localStorage.setItem('stackly_shipments', JSON.stringify(shipments));
+            renderShipments();
+            updateStats();
+
+            viewShipmentDetails(shipment.id);
+            showToast(`Status updated to: ${shipment.status}`);
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const toastText = document.getElementById('toastText');
+
+            toastText.textContent = message;
+
+            if (isError) {
+                toast.style.background = 'rgba(239, 68, 68, 0.15)';
+                toast.style.borderColor = '#EF4444';
+                toast.querySelector('svg').style.stroke = '#EF4444';
+            } else {
+                toast.style.background = 'rgba(255, 255, 255, 0.15)';
+                toast.style.borderColor = 'var(--neon)';
+                toast.querySelector('svg').style.stroke = 'var(--neon)';
+            }
+
+            toast.style.display = 'flex';
+
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function showDashboardSection(sect) {
+            document.getElementById('dashboard-section-overview').style.display = sect === 'overview' ? 'block' : 'none';
+            document.getElementById('dashboard-section-fleet').style.display = sect === 'fleet' ? 'block' : 'none';
+
+            const items = document.querySelectorAll('.sidebar-item');
+            items.forEach((item) => {
+                item.classList.remove('active');
+            });
+            
+            if (sect === 'overview') {
+                document.getElementById('side-overview').classList.add('active');
+            } else if (sect === 'fleet') {
+                document.getElementById('side-fleet').classList.add('active');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        function logout() {
+            localStorage.removeItem('stackly_logged_in');
+            window.location.replace('index.html');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader(initDashboard);
+            initThreeJS();
+        });
+    </script>
+</body>
+</html>

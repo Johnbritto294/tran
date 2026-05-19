@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Stackly Next-Gen Logistics</title>
+    <meta name="description" content="This section is coming soon or is currently under construction. Stay tuned for exciting updates to Stackly Core v2.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="nf-animate">
+    <!-- Page Loader -->
+    <div id="loadingScreen" class="loading-screen">
+        <div style="display:flex;align-items:center;margin-bottom:24px">
+            <img src="stacklylogo.webp" alt="Stackly Logo" style="height:160px;width:auto;object-fit:contain">
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+
+
+    <!-- 404 Viewport -->
+    <div class="notfound-page">
+        <div class="notfound-bg"></div>
+        <div class="notfound-content">
+            <div class="notfound-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <span class="notfound-num">404</span>
+            <h2 class="notfound-h2">Section Coming Soon</h2>
+            <p class="notfound-p">This section is currently under development or construction.<br>Stay tuned for exciting updates to Stackly Core v2.</p>
+            <div class="notfound-btn-wrap">
+                <a href="index.html" class="btn-primary" style="padding:14px 40px;font-size:16px">← Return to Home</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ThreeJS & Global Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initLoader();
+            initThreeJS();
+        });
+    </script>
+</body>
+</html>
